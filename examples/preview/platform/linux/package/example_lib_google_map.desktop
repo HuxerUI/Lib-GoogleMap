@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lib-GoogleMap Preview
+Exec=example_lib_google_map
+Icon=example_lib_google_map
+Categories=Utility;
+Terminal=false

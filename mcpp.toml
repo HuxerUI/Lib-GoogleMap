@@ -1,0 +1,41 @@
+[package]
+namespace   = "huxerui"
+name        = "googlemap"
+version     = "0.1.0"
+standard    = "c++23"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-GoogleMap"
+description = "Google Maps for HuxerUI on Android and iOS"
+
+[package.metadata.huxerui]
+name            = "Lib-GoogleMap"
+library         = "HuxerUI::GoogleMap"
+namespace       = "huxerui::googlemap"
+id              = "org.huxerui.lib.googlemap"
+cpp_modules_gen = false
+
+[dependencies]
+huxerui.huxerui = "0.8.0"
+
+[targets.huxerui_googlemap]
+kind = "lib"
+
+[lib]
+path = "modules/googlemap.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include", "src"]
+
+[target.'cfg(env = "android")'.build]
+sources = ["platform/android/src/main/cpp/googlemap_android.cpp"]
+
+[target.'cfg(os = "ios")'.build]
+sources  = ["platform/ios/src/googlemap_ios.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.'cfg(os = "ios")'.runtime]
+frameworks = ["UIKit", "Foundation"]
+
+[target.'cfg(not(any(env = "android", os = "ios")))'.build]
+sources = ["platform/unsupported/googlemap_unavailable.cpp"]

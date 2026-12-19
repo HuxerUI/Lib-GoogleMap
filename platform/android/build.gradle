@@ -1,0 +1,55 @@
+plugins {
+    id "com.android.library"
+    id "maven-publish"
+}
+
+android {
+    namespace = "org.huxerui.lib.googlemap"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 24
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    publishing {
+        singleVariant("release")
+    }
+}
+
+def huxeruiMavenRepo = providers.gradleProperty("huxeruiMavenRepo").orNull
+if (huxeruiMavenRepo != null && !huxeruiMavenRepo.isBlank()) {
+    afterEvaluate {
+        publishing {
+            publications {
+                release(MavenPublication) {
+                    from components.release
+                    groupId = "org.huxerui.lib.googlemap"
+                    artifactId = "lib_google_map"
+                    version = providers.gradleProperty("huxeruiMavenVersion").orElse("0.1.0").get()
+                }
+            }
+            repositories {
+                maven {
+                    url = uri(file(huxeruiMavenRepo))
+                }
+            }
+        }
+    }
+}
+
+def mapsVersion = providers.gradleProperty("huxeruiGoogleMapsVersion").getOrElse("20.1.0")
+dependencies {
+    if (rootProject.findProject(":HuxerUI") != null) {
+        compileOnly project(":HuxerUI")
+    } else {
+        def sdkHome = providers.environmentVariable("HUXERUI_HOME").get()
+        compileOnly files("${sdkHome}/share/huxerui/platform/android/HuxerUI.aar")
+    }
+    implementation "com.google.android.gms:play-services-maps:${mapsVersion}"
+}

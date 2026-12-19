@@ -1,0 +1,1 @@
+-keep public class org.huxerui.lib.googlemap.GoogleMapFactory { public <init>(); *; }
