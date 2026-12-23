@@ -15,7 +15,7 @@ id              = "org.huxerui.lib.googlemap"
 cpp_modules_gen = false
 
 [dependencies]
-huxerui.huxerui = "0.8.0"
+huxerui.huxerui = "0.9.0"
 
 [targets.huxerui_googlemap]
 kind = "lib"
@@ -36,6 +36,3 @@ cxxflags = ["-fobjc-arc"]
 
 [target.'cfg(os = "ios")'.runtime]
 frameworks = ["UIKit", "Foundation"]
-
-[target.'cfg(not(any(env = "android", os = "ios")))'.build]
-sources = ["platform/unsupported/googlemap_unavailable.cpp"]
