@@ -9,7 +9,7 @@ name = "Lib-GoogleMap Preview"
 id   = "org.huxerui.lib.googlemap.preview"
 
 [dependencies]
-huxerui.huxerui = "0.9.0"
+huxerui.huxerui = "0.9.5"
 huxerui.googlemap = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
